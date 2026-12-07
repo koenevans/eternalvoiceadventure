@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eternal Voice Adventure '26 | Gothenburg</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="year-page.css">
+</head>
+<body>
+
+    <!-- Навигация -->
+    <header class="main-header">
+    <div class="logo">eva '26</div>
+    
+    <div class="burger-menu" id="burgerMenu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <nav id="navMenu">
+        <a href="#home">Home</a>
+        <a href="#gallery">Hall of Fame</a>
+        <a href="#news">News</a>
+        <a href="#participants">Artists</a>
+        
+        <div class="dropdown">
+            <button class="dropbtn">Vienna 2026 
+                <svg width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M1 1.5L6 6.5L11 1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+            <div class="dropdown-content">
+                <a href="year2026.html">EVA 2026 (Gothenburg)</a>
+                <a href="year2025.html">EVA 2025 (Tallin)</a>
+                <a href="year2024.html">EVA 2024 (Kyiv)</a>
+            </div>
+        </div>
+    </nav>
+    </header>
+
+    <!-- БЛОК 1: Видео победителя -->
+    <section id="home" class="block hero-block">
+        <video autoplay loop muted playsinline class="hero-video">
+            <source src="winner-2026-bg.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content bottom-left">
+            <h1 class="winner-title">Welcome to Sweden!</h1>
+            <p class="winner-subtitle">Sweden welcomes everyone to the Eternal Voice Adventure 2026. 40 countries are participating in the competition, and the final will take place soon, where one of the 26 countries will be declared the winner.</p>
+        </div>
+    </section>
+
+    <!-- БЛОК 2: Галерея прошлых победителей на всю страницу -->
+    <section id="gallery" class="block gallery-block full-screen">
+    <h2 class="section-title">Past Winners</h2>
+    
+    <div class="slider-container">
+        <button class="slider-arrow prev-arrow" aria-label="Previous slide">&#10094;</button>
+        <button class="slider-arrow next-arrow" aria-label="Next slide">&#10095;</button>
+        
+        <div class="slider-slides">
+            <div class="slide active" style="background-image: linear-gradient(to top, rgba(10,10,12,0.95) 0%, rgba(10,10,12,0.2) 50%), url('winner2024.jpg');">
+                <div class="slide-info">
+                    <span class="slide-year">2024 Winner</span>
+                    <h3 class="slide-artist">Ariadne</h3>
+                    <p class="slide-song">"Karma" — Estonia</p>
+                </div>
+            </div>
+            
+            <div class="slide" style="background-image: linear-gradient(to top, rgba(10,10,12,0.95) 0%, rgba(10,10,12,0.2) 50%), url('winner2025.jpg');">
+                <div class="slide-info">
+                    <span class="slide-year">2025 Winner</span>
+                    <h3 class="slide-artist">TUVA</h3>
+                    <p class="slide-song">"hejhejdå" — Sweden</p>
+                </div>
+            </div>
+
+            <div class="slide" style="background-image: linear-gradient(to top, rgba(10,10,12,0.95) 0%, rgba(10,10,12,0.2) 50%), url('winner2026.jpg');">
+                <div class="slide-info">
+                    <span class="slide-year">2026 Winner</span>
+                    <h3 class="slide-artist">TBA</h3>
+                    <p class="slide-song">"TBA" — TBA</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="slider-dots">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+    </div>
+    </section>
+
+    <!-- БЛОК 3: Новостная лента участников этого года -->
+    <section id="news" class="block news-block">
+        <h2 class="section-title">Latest Updates</h2>
+        <div class="news-grid">
+            <article class="news-card">
+                <span class="news-date">May 12</span>
+                <h3>First Rehearsals in Gothenburg</h3>
+                <p>Get a sneak peek at the stage design...</p>
+            </article>
+            <article class="news-card">
+                <span class="news-date">May 10</span>
+                <h3>Meet the Artists</h3>
+                <p>Exclusive interviews with this year's lineup...</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- БЛОК 4: Полноэкранные фото-ссылки на участников -->
+     <section id="participants" class="block participants-block">
+    <div class="participants-header">
+        <h2 class="section-title">Meet the artists</h2>
+        <a href="#all-artists" class="view-all-btn">View all</a>
+    </div>
+
+    <div class="participant-gallery" id="artistGallery">
+        
+        <a href="artist.html" class="artist-card" style="background-image: url('albania2026.jpg');">
+            <div class="artist-info">
+                <h3 class="artist-name">Shkodra Elektronike</h3>
+                <p class="artist-country">
+                    <img src="al.png" alt="Albania" class="inline-flag">
+                    Fosforon | Albania
+                </p>
+            </div>
+        </a>
+
+        <a href="artist.html" class="artist-card" style="background-image: url('armenia2026.jpg');">
+            <div class="artist-info">
+                <h3 class="artist-name">bbno$</h3>
+                <p class="artist-country">
+                    <img src="flag-armenia.jpg" alt="Armenia" class="inline-flag">
+                    | Armenia
+                </p>
+            </div>
+        </a>
+
+        <a href="artist.html" class="artist-card" style="background-image: url('austria2026.jpg');">
+            <div class="artist-info">
+                <h3 class="artist-name">Tamara Flores</h3>
+                <p class="artist-country">🎵 - | 🇮🇹 Austria</p>
+            </div>
+        </a>
+        
+        <a href="artist.html" class="artist-card" style="background-image: url('artist4.jpg');">
+            <div class="artist-info">
+                <h3 class="artist-name">LOOK MUM NO COMPUTER</h3>
+                <p class="artist-country">🎵 Eins, Zwei, Drei | 🇬🇧 UK</p>
+            </div>
+        </a>
+
+    </div>
+    </section>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const slides = document.querySelectorAll('#gallery .slide');
+    const dots = document.querySelectorAll('#gallery .dot');
+    const prevBtn = document.querySelector('#gallery .prev-arrow');
+    const nextBtn = document.querySelector('#gallery .next-arrow');
+    
+    let currentIndex = 0;
+
+    function showSlide(index) {
+        // Зацикливание индексов слайдера
+        if (index >= slides.length) currentIndex = 0;
+        else if (index < 0) currentIndex = slides.length - 1;
+        else currentIndex = index;
+
+        // Переключение классов активного слайда и точки
+        slides.forEach((slide, i) => {
+            if (i === currentIndex) {
+                slide.classList.add('active');
+                dots[i].classList.add('active');
+            } else {
+                slide.classList.remove('active');
+                dots[i].classList.remove('active');
+            }
+        });
+    }
+
+    // Слушатели событий на стрелки
+    nextBtn.addEventListener('click', () => showSlide(currentIndex + 1));
+    prevBtn.addEventListener('click', () => showSlide(currentIndex - 1));
+
+    // Слушатели событий на точки (пагинацию)
+    dots.forEach((dot, index) => {
+        dot.addEventListener('click', () => showSlide(index));
+    });
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const gallery = document.getElementById('artistGallery');
+    const prevBtn = document.getElementById('prevArtist');
+    const nextBtn = document.getElementById('nextArtist');
+
+    // Функция прокрутки на ширину одной карточки
+    const scrollAmount = () => {
+        // Берем ширину первой карточки + gap (отступ)
+        const cardWidth = gallery.querySelector('.artist-card').offsetWidth;
+        return cardWidth + 25; 
+    };
+
+    nextBtn.addEventListener('click', () => {
+        gallery.scrollBy({ left: scrollAmount(), behavior: 'smooth' });
+    });
+
+    prevBtn.addEventListener('click', () => {
+        gallery.scrollBy({ left: -scrollAmount(), behavior: 'smooth' });
+    });
+});
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const burger = document.getElementById('burgerMenu');
+        const nav = document.getElementById('navMenu');
+
+        // Открытие/закрытие меню при клике на бургер
+        burger.addEventListener('click', () => {
+            burger.classList.toggle('active');
+            nav.classList.toggle('active');
+        });
+
+        // Автоматическое закрытие меню при клике на любую ссылку
+        const navLinks = nav.querySelectorAll('a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                burger.classList.remove('active');
+                nav.classList.remove('active');
+            });
+        });
+    });
+</script>
+</body>
+</html>

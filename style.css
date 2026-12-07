@@ -1,0 +1,659 @@
+/* Базовые настройки и переменные */
+:root {
+    --bg-dark: #0a0a0c;
+    --text-light: #ffffff;
+    --text-dim: #a0a0a0;
+    --summer-orange: #FF7A00; /* Фирменный акцент */
+    --font-main: 'Helvetica Neue', Arial, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    font-family: var(--font-main);
+    overflow-x: hidden;
+}
+
+/* Навигация */
+.main-header {
+    position: fixed;
+    top: 0; width: 100%;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    z-index: 100;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
+}
+
+.main-header a {
+    color: var(--text-light);
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* БЛОК 1: Геро-видео */
+.hero-block {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+}
+
+.hero-video {
+    position: absolute;
+    top: 50%; left: 50%;
+    min-width: 100%; min-height: 100%;
+    transform: translate(-50%, -50%);
+    z-index: -2;
+    object-fit: cover;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(10,10,12,0.9) 0%, transparent 50%);
+    z-index: -1;
+}
+
+.bottom-left {
+    position: absolute;
+    bottom: 50px;
+    left: 50px;
+}
+
+.winner-title {
+    font-size: 5rem;
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+.winner-subtitle {
+    font-size: 1.2rem; /* Слегка уменьшен размер для объемного текста */
+    color: var(--summer-orange);
+    margin-top: 15px;
+    text-align: left; /* Строгое выравнивание по левому краю */
+    max-width: 600px; /* Ограничение ширины, чтобы текст не уходил на весь экран */
+    line-height: 1.5; /* Увеличенный межстрочный интервал для легкого чтения */
+}
+
+/* БЛОК 2: Галерея (Горизонтальный скролл) */
+.full-screen {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 50px 0;
+}
+
+.section-title {
+    font-size: 3rem;
+    margin: 0 50px 30px;
+}
+
+.horizontal-scroll {
+    display: flex;
+    gap: 20px;
+    padding: 0 50px;
+    overflow-x: auto;
+    height: 70vh;
+    scroll-snap-type: x mandatory;
+}
+
+/* БЛОК 2: Полноэкранный слайдер */
+.gallery-block {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 40px 0 0 0; /* Оставляем место под заголовок */
+    background-color: var(--bg-dark);
+}
+
+.gallery-block .section-title {
+    margin-bottom: 20px;
+    z-index: 10;
+}
+
+.slider-container {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    overflow: hidden;
+}
+
+.slider-slides {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+/* Стилизация отдельных слайдов */
+.slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.8s ease-in-out, visibility 0.8s ease-in-out;
+    display: flex;
+    align-items: flex-end;
+    padding: 80px 80px 120px; /* Отступы для текста */
+}
+
+/* Активный слайд становится видимым */
+.slide.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 2;
+}
+
+/* Информация на слайде */
+.slide-info {
+    max-width: 600px;
+    transform: translateY(20px);
+    transition: transform 0.8s ease;
+}
+
+.slide.active .slide-info {
+    transform: translateY(0);
+}
+
+.slide-year {
+    color: var(--summer-orange);
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.slide-artist {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    letter-spacing: -1px;
+}
+
+.slide-song {
+    font-size: 1.2rem;
+    color: var(--text-dim);
+}
+
+/* Боковые стрелки */
+.slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-light);
+    font-size: 1.5rem;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 15;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(8px);
+    transition: all 0.3s ease;
+}
+
+.slider-arrow:hover {
+    background: var(--summer-orange);
+    border-color: var(--summer-orange);
+    transform: translateY(-50%) scale(1.05);
+}
+
+.prev-arrow { left: 40px; }
+.next-arrow { right: 40px; }
+
+/* Точки внизу слайдера */
+.slider-dots {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+    z-index: 15;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dot:hover {
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.dot.active {
+    background: var(--summer-orange);
+    transform: scale(1.2);
+}
+
+/* Адаптивность под мобильные экраны */
+@media (max-width: 768px) {
+    .slide { padding: 40px 40px 100px; }
+    .slide-artist { font-size: 2.2rem; }
+    .slider-arrow { width: 45px; height: 45px; font-size: 1.1rem; }
+    .prev-arrow { left: 15px; }
+    .next-arrow { right: 15px; }
+}
+
+.item-info {
+    position: absolute;
+    bottom: 20px; left: 20px;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+/* БЛОК 3: Новости */
+.news-block {
+    padding: 100px 50px;
+    min-height: 50vh;
+}
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.news-card {
+    background: #151518;
+    padding: 30px;
+    border-radius: 12px;
+    border-left: 3px solid var(--summer-orange);
+}
+
+.news-date {
+    color: var(--summer-orange);
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    display: block;
+}
+
+/* БЛОК 4: Карточки участников */
+/* БЛОК 4: Адаптивная галерея участников */
+.participants-block {
+    padding: 80px 50px;
+    background: linear-gradient(135deg, #000000 0%, #1d0d0b 50%, #a53d23 100%); /* Фоновый градиент как на референсе */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.participants-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.participants-header .section-title {
+    margin: 0;
+}
+
+.view-all-btn {
+    background: #ffffff;
+    color: #000000;
+    padding: 10px 24px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.view-all-btn:hover {
+    background: var(--summer-orange);
+    color: #ffffff;
+}
+
+.participant-gallery {
+    display: flex;
+    gap: 25px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding-bottom: 20px; /* Место под тень/скроллбар */
+    
+    /* Скрываем стандартный скроллбар */
+    -ms-overflow-style: none;
+    scrollbar-width: none; 
+}
+
+.participant-gallery::-webkit-scrollbar {
+    display: none;
+}
+
+.artist-card {
+    /* На десктопе карточка занимает 25% ширины минус отступы */
+    flex: 0 0 calc(25% - 20px); 
+    min-width: 280px;
+    height: 450px;
+    border-radius: 16px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    text-decoration: none;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 30px 20px;
+    scroll-snap-align: start;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.artist-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 50%);
+    border-radius: 16px;
+}
+
+.artist-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+}
+
+.artist-info {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    width: 100%;
+}
+
+.artist-name {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.artist-country {
+    font-size: 0.9rem;
+    color: #e0e0e0;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 6px 14px;
+    border-radius: 20px;
+    display: inline-block;
+    backdrop-filter: blur(5px);
+}
+
+/* Встраиваемые круглые флаги */
+.inline-flag {
+    width: 1.2em;          /* Размер относительно текущего шрифта */
+    height: 1.2em;         /* Идеальный квадрат для круга */
+    border-radius: 50%;    /* Делает картинку идеально круглой */
+    object-fit: cover;     /* Предотвращает сплющивание прямоугольных флагов */
+    vertical-align: middle;/* Выравнивает флаг по центру текстовой строки */
+    margin-right: 6px;     /* Небольшой отступ от текста */
+    margin-top: -0.15em;   /* Оптическая компенсация для ровного положения в строке */
+    box-shadow: 0 0 2px rgba(0,0,0,0.5); /* Легкая тень для объема */
+}
+
+/* Кнопки управления (стрелки) */
+.gallery-controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.gallery-arrow {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.gallery-arrow:hover {
+    background: var(--summer-orange);
+    border-color: var(--summer-orange);
+}
+
+/* --- АДАПТИВНОСТЬ --- */
+@media (max-width: 1200px) {
+    .artist-card { flex: 0 0 calc(33.333% - 20px); } /* 3 карточки */
+}
+
+@media (max-width: 900px) {
+    .artist-card { flex: 0 0 calc(50% - 15px); } /* 2 карточки */
+}
+
+@media (max-width: 600px) {
+    .participants-block { padding: 50px 20px; }
+    .artist-card { 
+        flex: 0 0 85vw; /* На мобилке 1 карточка занимает 85% экрана (видно кусочек следующей) */
+        height: 400px; 
+    }
+    .participants-header { flex-direction: column; align-items: flex-start; gap: 15px; }
+    .view-all-btn { align-self: flex-start; }
+    .gallery-controls { display: none; } /* На мобильных оставляем только свайп пальцем */
+}
+
+.artist-name {
+    position: relative;
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
+.artist-country {
+    position: relative;
+    color: var(--text-dim);
+    margin-top: 5px;
+}
+
+/* --- СТРАНИЦА АРТИСТА --- */
+.artist-hero {
+    height: 70vh;
+    background-size: cover;
+    background-position: center 20%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 50px;
+}
+
+.back-btn {
+    position: absolute;
+    top: 30px; left: 40px;
+    color: white;
+    text-decoration: none;
+    background: rgba(255,255,255,0.1);
+    padding: 10px 20px;
+    border-radius: 30px;
+    backdrop-filter: blur(10px);
+}
+
+.artist-main-name {
+    font-size: 6rem;
+    z-index: 1;
+    letter-spacing: -2px;
+}
+
+.artist-tags {
+    z-index: 1;
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.tag {
+    background: rgba(0,0,0,0.5);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.artist-details {
+    display: flex;
+    padding: 80px 10%;
+    gap: 60px;
+}
+
+.artist-sidebar {
+    flex: 0 0 300px;
+}
+
+.info-card {
+    background: #111115;
+    padding: 30px;
+    border-radius: 16px;
+}
+
+.info-row {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.info-row small { color: var(--text-dim); margin-bottom: 5px; }
+.info-row strong { font-size: 1.1rem; }
+
+.artist-bio {
+    flex: 1;
+}
+
+.artist-bio h3 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+.artist-bio p {
+    color: var(--text-dim);
+    line-height: 1.8;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+}
+
+.watch-title { margin-top: 50px; }
+.video-container {
+    border-radius: 16px;
+    overflow: hidden;
+    margin-top: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+/* --- АДАПТИВНОСТЬ: ГЛАВНЫЙ ТЕКСТ И ОТСТУПЫ --- */
+@media (max-width: 768px) {
+    /* Ограничиваем блок с текстом, чтобы он не уезжал вправо */
+    .hero-content.bottom-left {
+        left: 20px;
+        right: 20px;
+        bottom: 40px;
+    }
+
+    /* Уменьшаем заголовок и разрешаем перенос длинных слов */
+    .winner-title {
+        font-size: 3.5rem; /* Размер для планшетов и крупных телефонов */
+        line-height: 1.1;
+        margin-bottom: 10px;
+        word-wrap: break-word; /* Предотвращает обрезку текста */
+    }
+
+    /* Уменьшаем текст описания и делаем его на 100% ширины */
+    .winner-subtitle {
+        font-size: 1rem;
+        max-width: 100%;
+        line-height: 1.4;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Для совсем маленьких экранов (iPhone SE и т.д.) */
+    .winner-title { font-size: 2.8rem; }
+    .winner-subtitle { font-size: 0.9rem; }
+}
+
+
+/* --- БУРГЕР-МЕНЮ И МОБИЛЬНАЯ НАВИГАЦИЯ --- */
+.burger-menu {
+    display: none; /* Скрыто на десктопе */
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+.burger-menu span {
+    width: 30px;
+    height: 3px;
+    background-color: white;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+@media (max-width: 850px) {
+    .burger-menu {
+        display: flex; /* Показываем бургер на мобилках */
+    }
+
+    .main-header nav {
+        position: fixed;
+        top: 0;
+        right: -100%; /* Прячем меню за правый край экрана */
+        width: 250px;
+        height: 100vh;
+        background-color: #0a0a0c; /* Темный фон меню */
+        flex-direction: column;
+        padding-top: 100px;
+        transition: right 0.4s ease; /* Плавный выезд */
+        box-shadow: -5px 0 15px rgba(0,0,0,0.5);
+    }
+
+    /* Класс, который добавляет JS для показа меню */
+    .main-header nav.active {
+        right: 0; 
+    }
+
+    /* Стили ссылок внутри мобильного меню */
+    .main-header nav a, 
+    .main-header nav .dropdown {
+        margin: 15px 30px;
+        font-size: 1.2rem;
+        display: block;
+    }
+
+    /* Анимация превращения бургера в крестик */
+    .burger-menu.active span:nth-child(1) {
+        transform: rotate(45deg) translate(6px, 6px);
+    }
+    .burger-menu.active span:nth-child(2) {
+        opacity: 0;
+    }
+    .burger-menu.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -7px);
+    }
+}
