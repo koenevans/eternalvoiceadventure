@@ -1,0 +1,1315 @@
+/* Базовые цвета и фон */
+:root {
+    --bg-dark: #050517;
+    --card-bg: #0d0d2b;
+    --neon-pink: #ff1476;
+    --neon-purple: #7a00ff;
+    --text-main: #ffffff;
+    --text-dim: #a3a3c2;
+    --row-gradient: linear-gradient(90deg, rgba(13,13,43,1) 0%, rgba(62,13,81,1) 100%);
+}
+
+.year-page-body {
+    background: radial-gradient(circle at top right, #1a0b2e, var(--bg-dark));
+    color: var(--text-main);
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    min-height: 100vh;
+}
+
+/* --- ВЫПАДАЮЩЕЕ МЕНЮ (ШАПКА) --- */
+.dropdown { position: relative; display: inline-block; }
+.dropbtn {
+    background: none; border: none; color: white; font-size: 16px;
+    cursor: pointer; display: flex; align-items: center; gap: 8px;
+}
+.dropdown-content {
+    display: none; position: absolute; background-color: var(--card-bg);
+    min-width: 200px; box-shadow: 0px 8px 16px rgba(0,0,0,0.5);
+    border-radius: 8px; z-index: 100; top: 100%; left: 0;
+    overflow: hidden;
+}
+.dropdown-content a {
+    color: white; padding: 12px 16px; text-decoration: none; display: block;
+}
+.dropdown-content a:hover { background-color: rgba(255, 255, 255, 0.1); }
+.dropdown:hover .dropdown-content { display: block; }
+
+/* --- САБ-НАВИГАЦИЯ --- */
+.sub-nav-container {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 50px; background: rgba(0,0,0,0.3); backdrop-filter: blur(10px);
+}
+.sub-nav { display: flex; gap: 10px; background: #111122; border-radius: 30px; padding: 5px; }
+.tab-btn {
+    background: none; border: none; color: var(--text-dim); padding: 10px 20px;
+    border-radius: 25px; cursor: pointer; transition: 0.3s; font-weight: bold;
+}
+.tab-btn.active, .tab-btn:hover { background: rgba(255,255,255,0.1); color: white; }
+
+/* --- ВКЛАДКА УЧАСТНИКОВ --- */
+.tab-content { display: none; padding: 40px 50px; }
+.tab-content.active { display: block; }
+.page-title { font-size: 3rem; margin-bottom: 30px; }
+.highlight { color: var(--neon-pink); }
+
+.participants-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 20px;
+}
+.part-card {
+    height: 350px; border-radius: 12px; background-size: cover; background-position: center;
+    position: relative; display: flex; flex-direction: column; justify-content: flex-end;
+    text-decoration: none; color: white; padding: 20px;
+    box-shadow: inset 0 -100px 100px -20px rgba(0,0,0,0.9);
+    transition: transform 0.3s;
+}
+.part-card:hover { transform: translateY(-5px); }
+.part-tags { display: flex; gap: 10px; margin-top: 10px; font-size: 0.8rem; }
+.tag { background: rgba(255,255,255,0.2); padding: 5px 10px; border-radius: 15px; display: flex; align-items: center; gap: 5px;}
+.tiny-flag { width: 14px; height: 14px; border-radius: 50%; }
+.heart-flag {width: 20px; height: 20px;}
+
+/* --- SCOREBOARD (ТАБЛИЦА БАЛЛОВ) --- */
+.view-toggle { margin-bottom: 30px; }
+.view-btn {
+    background: none; border: none; color: var(--text-dim); font-size: 1.2rem;
+    margin-right: 20px; padding-bottom: 5px; cursor: pointer;
+}
+.view-btn.active { color: white; border-bottom: 2px solid var(--neon-pink); }
+
+.view-content { display: none; background: rgba(10, 10, 30, 0.6); border-radius: 20px; padding: 30px; }
+.view-content.active { display: block; }
+
+.status-title { margin: 20px 0; font-size: 1.5rem; }
+.not-qualified { color: var(--text-main); margin-top: 50px; }
+
+.score-list { display: flex; flex-direction: column; gap: 3px; }
+.score-row {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--row-gradient);
+    padding: 15px 20px; border-radius: 30px;
+}
+.score-row > div, .score-row > a { display: flex; align-items: center; gap: 10px; }
+.rank { background: white; color: black; width: 30px; height: 30px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-weight: bold; }
+.country {display: flex; justify-content: center; align-items: center}
+.country img { width: 20px; height: 20px; margin-right: 8px;}
+.artist, .song-link { background: rgba(0,0,0,0.3); padding: 8px 15px; border-radius: 20px; text-decoration: none; color: white;}
+.song-link:hover { background: rgba(255,255,255,0.2); }
+.total-pts { font-weight: bold; font-size: 1.1rem; }
+.expand-btn {
+    background: rgba(255,255,255,0.1); border: none; color: white;
+    width: 30px; height: 30px; border-radius: 50%; cursor: pointer;
+}
+
+/* --- VOTING DATA (ДАННЫЕ ГОЛОСОВАНИЯ) --- */
+.voting-layout { display: flex; gap: 30px; }
+.voting-sidebar { flex: 0 0 250px; background: rgba(0,0,0,0.4); padding: 20px; border-radius: 15px; }
+.search-input { width: 100%; padding: 10px; border-radius: 20px; border: none; background: rgba(255,255,255,0.1); color: white; margin-bottom: 20px; }
+.country-list { list-style: none; padding: 0; }
+.country-list li { padding: 12px; border-radius: 10px; cursor: pointer; color: var(--text-dim); }
+.country-list li:hover { background: rgba(255,255,255,0.05); }
+.country-list li.active { background: rgba(255,255,255,0.1); color: white; font-weight: bold; }
+
+.voting-details { flex: 1; background: rgba(0,0,0,0.4); padding: 30px; border-radius: 15px; }
+.header-flag { width: 30px; vertical-align: middle; }
+.subtitle { display: flex; justify-content: space-between; color: var(--text-dim); margin-top: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; }
+
+.points-breakdown { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+.point-row { display: flex; align-items: center; justify-content: space-between; background: var(--row-gradient); padding: 10px 20px; border-radius: 20px; width: 60%; }
+.pt-badge { font-weight: bold; }
+.from-country img { width: 20px; vertical-align: middle; margin-right: 8px; }
+
+.jury-sidebar { flex: 0 0 250px; background: rgba(0,0,0,0.4); padding: 30px; border-radius: 15px; }
+.jury-sidebar h3 { margin-bottom: 20px; }
+.jury-sidebar p { color: var(--text-dim); margin-bottom: 15px; font-size: 0.9rem; }
+
+/* --- ОБНОВЛЕННОЕ МЕНЮ (С темной подложкой) --- */
+.view-toggle-container {
+    background: #070714; /* Темно-синяя подложка */
+    border-radius: 30px;
+    display: inline-flex;
+    padding: 0 15px;
+    margin-bottom: 30px;
+}
+
+.view-btn {
+    background: none; 
+    border: none; 
+    color: var(--text-dim); 
+    font-size: 1.1rem;
+    padding: 15px 20px; 
+    cursor: pointer; 
+    position: relative;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.view-btn:hover { color: #ffffff; }
+
+.view-btn.active { color: #ffffff; }
+
+/* Розовая линия под активным элементом */
+.view-btn.active::after {
+    content: ''; 
+    position: absolute; 
+    bottom: 0; 
+    left: 20px; 
+    right: 20px;
+    height: 3px; 
+    background: var(--neon-pink);
+    border-radius: 3px 3px 0 0;
+}
+
+
+/* --- ОБНОВЛЕННАЯ СТРОКА SCOREBOARD --- */
+.score-row {
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between;
+    background: var(--row-gradient);
+    padding: 12px 15px; 
+    border-radius: 40px; /* Более круглые края */
+    margin-bottom: 10px;
+}
+
+.row-left { display: flex; align-items: center; gap: 10px; }
+.row-right { display: flex; align-items: center; gap: 10px; }
+
+/* Стилизация баллов */
+.points-summary { display: block; }
+.total-pts { font-weight: bold; font-size: 1.1rem; padding-right: 10px; }
+
+/* Скрытый детальный блок */
+.points-detailed {
+    display: none; /* Скрыто по умолчанию */
+    background: rgba(0, 0, 0, 0.4);
+    padding: 8px 20px;
+    border-radius: 25px;
+    align-items: center;
+    gap: 15px;
+}
+
+.points-detailed.show {
+    display: flex; /* Показывается через JS */
+}
+
+.points-summary.hide {
+    display: none; /* Прячем общую сумму через JS */
+}
+
+.detail-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.2;
+}
+
+.detail-box small {
+    color: var(--text-dim);
+    font-size: 0.75rem;
+    text-transform: capitalize;
+}
+
+.detail-box strong { font-size: 1.1rem; }
+
+.divider {
+    width: 1px;
+    height: 24px;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Кнопка плюс/минус */
+.expand-btn {
+    background: rgba(255, 255, 255, 0.08); 
+    border: none; 
+    color: white;
+    width: 36px; 
+    height: 36px; 
+    border-radius: 50%; 
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease;
+}
+
+.expand-btn:hover { background: rgba(255, 255, 255, 0.2); }
+
+/* --- ЦЕНТРАЛЬНАЯ ПАНЕЛЬ VOTING DATA --- */
+.voting-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    font-size: 1.5rem;
+}
+.header-flag { width: 40px; }
+
+.points-section { margin-bottom: 40px; }
+.points-section h3 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* --- АККОРДЕОНЫ (РАСКРЫВАЮЩИЕСЯ СПИСКИ) --- */
+.accordion { border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+.accordion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+.accordion-header:hover { color: white; }
+
+.accordion-total {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+.arrow {
+    margin-bottom: 10px;
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+/* Содержимое аккордеона */
+.accordion-content {
+    display: none;
+    padding: 10px 0 20px 0;
+}
+.accordion.is-open .accordion-content {
+    display: block;
+    animation: fadeIn 0.4s ease;
+}
+.accordion.is-open .arrow {
+    margin-bottom: -10px;
+    transform: rotate(180deg); /* Поворот стрелочки */
+}
+.placeholder-text { color: var(--text-dim); font-size: 0.9rem; }
+
+/* --- ГРАДИЕНТНЫЕ СТРОКИ С БАЛЛАМИ --- */
+.point-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(90deg, #022069 0%, #6b0069 100%);
+    padding: 10px 20px;
+    border-radius: 30px;
+    margin-bottom: 10px;
+}
+.pt-badge {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+.pt-countries {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+/* Белые плашки стран (Pills) */
+.country-pill {
+    background: white;
+    color: black;
+    padding: 4px 12px 4px 4px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    margin-top: 5px ;
+}
+.country-pill img {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* --- 1. GRAND FINAL SCOREBOARD TABLE (DARK THEME) --- */
+.gf-table-wrapper {
+    overflow-x: auto;
+    margin-top: 20px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: linear-gradient(180deg, #160c2b 0%, #0b0917 100%);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.gf-scoreboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: transparent;
+    color: #f0eef6;
+    font-family: inherit;
+}
+
+.gf-scoreboard-table th {
+    text-align: left;
+    padding: 15px 16px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #a99ec4;
+    background: rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.2s;
+}
+
+.gf-scoreboard-table th:hover {
+    color: #ffffff;
+}
+
+.gf-scoreboard-table td {
+    padding: 13px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    vertical-align: middle;
+}
+
+.gf-scoreboard-table tbody tr:hover td {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+/* Выделение победителя (1 место) */
+.gf-scoreboard-table tbody tr:first-child td {
+    background: linear-gradient(90deg, rgba(255, 42, 109, 0.16) 0%, rgba(114, 9, 183, 0.12) 100%);
+    border-bottom: 1px solid rgba(255, 42, 109, 0.35);
+}
+
+.gf-country-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.gf-song-title {
+    font-weight: 600;
+    display: block;
+    color: #ffffff;
+}
+
+.gf-artist-name {
+    font-size: 12px;
+    color: #9b91b8;
+}
+
+.gf-pts-total {
+    font-weight: 700;
+    font-size: 16px;
+    color: #ffffff;
+}
+
+.gf-pts-sub {
+    color: #b4abd0;
+    font-size: 13px;
+}
+
+/* --- 2. VOTING MATRIX (DARK THEME) --- */
+.matrix-controls {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.matrix-mode-btn {
+    padding: 9px 22px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    background: #160c2b;
+    color: #d6cfe8;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.matrix-mode-btn:hover {
+    background: #231442;
+    color: #ffffff;
+}
+
+.matrix-mode-btn.active {
+    background: #ff2a6d;
+    border-color: #ff2a6d;
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(255, 42, 109, 0.4);
+}
+
+.matrix-scroll-container {
+    overflow-x: auto;
+    background: #0d0a1a;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.voting-matrix {
+    border-collapse: collapse;
+    font-size: 12px;
+    color: #e6e1f2;
+    width: max-content;
+    margin: 0 auto;
+}
+
+.voting-matrix th, .voting-matrix td {
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    text-align: center;
+    padding: 5px 6px;
+    min-width: 28px;
+    height: 28px;
+}
+
+.voting-matrix thead th {
+    background: #160c2b;
+    color: #a99ec4;
+}
+
+.voting-matrix thead img {
+    width: 18px;
+    height: 18px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    margin: 0 auto;
+}
+
+.voting-matrix .m-country {
+    text-align: left;
+    white-space: nowrap;
+    padding: 4px 12px;
+    font-weight: 500;
+    position: sticky;
+    left: 0;
+    background: #130c24;
+    color: #ffffff;
+    z-index: 2;
+}
+
+.voting-matrix .m-total {
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.04);
+    color: #ffffff;
+}
+
+.voting-matrix .m-self {
+    background: linear-gradient(
+        to top right,
+        transparent 48%,
+        rgba(255, 255, 255, 0.12) 49%,
+        rgba(255, 255, 255, 0.12) 51%,
+        transparent 52%
+    );
+}
+
+.voting-matrix .m-max {
+    font-weight: 800;
+    color: #ff2a6d;
+}
+
+/* Подсветка строки и столбца при наведении */
+.voting-matrix tr.row-hover td,
+.voting-matrix td.col-hover,
+.voting-matrix th.col-hover {
+    background-color: rgba(114, 9, 183, 0.32) !important;
+}
+
+.voting-matrix td.cell-active {
+    background-color: #ff2a6d !important;
+    color: #ffffff !important;
+    font-weight: 700;
+}
+
+/* Всплывающая подсказка */
+.matrix-tooltip {
+    position: fixed;
+    display: none;
+    background: #1a1033;
+    color: #ffffff;
+    border: 1px solid rgba(255, 42, 109, 0.5);
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    pointer-events: none;
+    z-index: 9999;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+}
+
+/* --- 3. COUNTRY BREAKDOWN (DARK THEME) --- */
+.breakdown-header {
+    text-align: center;
+    margin: 20px 0 30px;
+}
+
+.gf-select {
+    padding: 10px 22px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: #160c2b;
+    color: #ffffff;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.gf-select:hover, .gf-select:focus {
+    border-color: #ff2a6d;
+}
+
+.gf-select option {
+    background: #120924;
+    color: #ffffff;
+}
+
+.breakdown-title {
+    margin: 18px 0 12px;
+    font-size: 26px;
+    text-transform: uppercase;
+    font-style: italic;
+    color: #ffffff;
+}
+
+.breakdown-legend {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    font-size: 15px;
+    color: #d6cfe8;
+}
+
+.legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.public-dot { background: #ff2a6d; }
+.jury-dot { background: #4361ee; }
+
+.breakdown-chart {
+    max-width: 900px;
+    margin: 0 auto;
+    background: linear-gradient(180deg, #160c2b 0%, #0b0917 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 24px;
+    border-radius: 14px;
+    color: #f0eef6;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.bar-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 9px;
+    gap: 12px;
+}
+
+.bar-label {
+    width: 170px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #e6e1f2;
+    flex-shrink: 0;
+}
+
+.bar-label img {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.bar-total-num {
+    width: 24px;
+    text-align: right;
+    color: #9b91b8;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.bar-track {
+    flex: 1;
+    display: flex;
+    height: 22px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.bar-segment {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    transition: width 0.3s ease;
+}
+
+.bar-public { background: #ff2a6d; }
+.bar-jury { background: #4361ee; }
+
+/* --- 4. VOTING CIRCLE: СПИСОК СТРАН --- */
+.circle-list-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+    color: #a99ec4;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.circle-sort-btn {
+    padding: 7px 16px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: #160c2b;
+    color: #d6cfe8;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.circle-sort-btn.active {
+    background: #ff2a6d;
+    border-color: #ff2a6d;
+    color: #fff;
+}
+
+.circle-country-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px 16px;
+}
+
+@media (max-width: 768px) {
+    .circle-country-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.circle-row {
+    display: flex;
+    align-items: center;
+    background: linear-gradient(90deg, #160c2b 0%, #100920 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.circle-row:hover {
+    transform: translateY(-2px);
+    border-color: #ff2a6d;
+    background: linear-gradient(90deg, #211240 0%, #160c2b 100%);
+}
+
+.circle-row-rank {
+    width: 38px;
+    padding: 10px 0;
+    text-align: center;
+    font-weight: 700;
+    font-size: 14px;
+    background: #ff2a6d;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.circle-row-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+    padding: 8px 14px;
+}
+
+.circle-row-country {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    color: #fff;
+    font-size: 14px;
+}
+
+.circle-row-pts {
+    font-weight: 700;
+    color: #d6cfe8;
+    font-size: 14px;
+}
+
+/* --- 4. VOTING CIRCLE: КРУГОВАЯ ДИАГРАММА --- */
+#gfCircleDiagramView {
+    background: linear-gradient(180deg, #160c2b 0%, #0b0917 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 20px;
+    margin-top: 20px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
+}
+
+.circle-top-bar, .circle-bottom-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.circle-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    color: #d6cfe8;
+}
+
+.c-badge-legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.c-badge-legend span {
+    display: inline-block;
+    min-width: 34px;
+    text-align: center;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.c-badge-legend.pub span {
+    background: #ff2a6d;
+    color: #fff;
+}
+
+.c-badge-legend.jur span {
+    background: #120924;
+    border: 1px solid #4361ee;
+    color: #fff;
+}
+
+.circle-close-btn {
+    background: none;
+    border: none;
+    color: #a99ec4;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.circle-close-btn:hover {
+    color: #ff2a6d;
+}
+
+.circle-stage-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: auto;
+    padding: 20px 0;
+}
+
+.circle-stage {
+    position: relative;
+    width: 620px;
+    height: 620px;
+    flex-shrink: 0;
+}
+
+/* Центральный круг */
+.circle-center-node {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 136px;
+    height: 136px;
+    border-radius: 50%;
+    background-size: cover;
+    background-position: center;
+    border: 3px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 0 30px rgba(255, 42, 109, 0.35);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    z-index: 5;
+}
+
+.circle-center-node::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(11, 9, 23, 0.58);
+}
+
+.circle-center-node > * {
+    position: relative;
+    z-index: 2;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+}
+
+.cc-pts {
+    font-size: 28px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1;
+}
+
+.cc-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    margin-top: 2px;
+}
+
+.cc-rank {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #ff2a6d;
+    font-weight: 700;
+    margin-top: 2px;
+}
+
+/* Кружки стран на орбите */
+.circle-orbit-node {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background-size: cover;
+    background-position: center;
+    border: 2px solid rgba(255, 255, 255, 0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    z-index: 3;
+}
+
+.circle-orbit-node::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: rgba(11, 9, 23, 0.42);
+}
+
+.circle-orbit-node:hover {
+    transform: translate(-50%, -50%) scale(1.14);
+    border-color: #ff2a6d;
+    box-shadow: 0 0 18px rgba(255, 42, 109, 0.6);
+    z-index: 10;
+}
+
+.co-pts {
+    position: relative;
+    z-index: 2;
+    color: #fff;
+    font-weight: 800;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.95);
+}
+
+/* Мини-бейджи Public и Jury у каждого кружка */
+.co-badge {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    padding: 1px 6px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.3;
+    pointer-events: none;
+    z-index: 4;
+}
+
+.co-badge.pub {
+    background: #ff2a6d;
+    color: #fff;
+}
+
+.co-badge.jur {
+    background: #120924;
+    border: 1px solid #4361ee;
+    color: #fff;
+}
+
+/* Кнопки навигации внизу */
+.circle-nav-btn {
+    padding: 9px 18px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: #160c2b;
+    color: #fff;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.circle-nav-btn:hover {
+    background: #231442;
+    border-color: #ff2a6d;
+}
+
+.circle-nav-btn.primary {
+    background: #4361ee;
+    border-color: #4361ee;
+}
+
+.circle-nav-btn.primary:hover {
+    background: #3651d4;
+}
+
+/* --- NATIONAL FINALS: ОСНОВНЫЕ ТАБЛИЦЫ --- */
+.nf-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #f0eef6;
+    font-family: inherit;
+}
+
+.nf-table th {
+    text-align: left;
+    padding: 14px 16px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: #a99ec4;
+    background: rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.nf-table td {
+    padding: 13px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    vertical-align: middle;
+}
+
+.nf-clickable-row {
+    cursor: pointer;
+    transition: background 0.18s ease;
+}
+
+.nf-clickable-row:hover td {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.nf-event-name {
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.nf-count-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    background: rgba(255, 255, 255, 0.07);
+    color: #c5bce0;
+}
+
+/* --- СТРАНИЦА КОНКРЕТНОГО ОТБОРА --- */
+.nf-back-btn {
+    margin-bottom: 18px;
+}
+
+.nf-detail-header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.nf-detail-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+}
+
+.nf-big-flag {
+    width: 38px;
+    height: 26px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.nf-detail-header h1 {
+    margin: 0;
+    font-size: 30px;
+    color: #ffffff;
+}
+
+.nf-detail-subtitle {
+    margin: 8px 0 20px;
+    color: #a99ec4;
+    font-size: 15px;
+}
+
+.nf-stage-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.nf-stage-btn {
+    padding: 8px 18px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: #160c2b;
+    color: #d6cfe8;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.nf-stage-btn:hover {
+    background: #231442;
+    color: #fff;
+}
+
+.nf-stage-btn.active {
+    background: #ff2a6d;
+    border-color: #ff2a6d;
+    color: #fff;
+    box-shadow: 0 0 12px rgba(255, 42, 109, 0.35);
+}
+
+/* Статусы строк в полуфиналах и финале */
+.nf-row-nq td {
+    background: rgba(255, 255, 255, 0.015);
+    color: #6d6685;
+}
+
+.nf-row-nq .gf-song-title,
+.nf-row-nq .gf-artist-name,
+.nf-row-nq .gf-pts-total {
+    color: #6d6685;
+}
+
+.nf-row-winner td {
+    background: linear-gradient(90deg, rgba(255, 42, 109, 0.2) 0%, rgba(67, 97, 238, 0.16) 100%) !important;
+    border-bottom: 1px solid rgba(255, 42, 109, 0.4);
+}
+
+.nf-qual-badge {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 8px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    background: #18a957;
+    color: #ffffff;
+    vertical-align: middle;
+}
+
+.nf-yt-mini {
+    display: inline-block;
+    margin-left: 6px;
+    font-size: 11px;
+    color: #ff2a6d;
+    opacity: 0.85;
+}
+
+/* Звезды в таблице */
+.nf-stars-static {
+    color: #4361ee;
+    font-size: 15px;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+.nf-stars-static .empty {
+    color: rgba(255, 255, 255, 0.16);
+}
+
+/* --- МОДАЛЬНОЕ ОКНО ПЕСНИ --- */
+.nf-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 4, 15, 0.82);
+    backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    padding: 20px;
+}
+
+.nf-modal-overlay.open {
+    display: flex;
+}
+
+.nf-modal-box {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    background: linear-gradient(180deg, #190e33 0%, #0b0917 100%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    text-align: center;
+    color: #fff;
+}
+
+.nf-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    background: none;
+    border: none;
+    color: #a99ec4;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.nf-modal-close:hover {
+    color: #ff2a6d;
+}
+
+.nf-modal-event {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #ff2a6d;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.nf-modal-title {
+    margin: 0 0 18px;
+    font-size: 24px;
+    color: #ffffff;
+}
+
+.nf-rating-box {
+    margin-bottom: 24px;
+}
+
+.nf-stars-interactive {
+    display: inline-flex;
+    gap: 8px;
+    font-size: 34px;
+    cursor: pointer;
+}
+
+.nf-star-btn {
+    color: rgba(255, 255, 255, 0.18);
+    transition: transform 0.15s ease, color 0.15s ease;
+    user-select: none;
+}
+
+.nf-star-btn:hover {
+    transform: scale(1.18);
+}
+
+.nf-star-btn.filled {
+    color: #ff2a6d;
+}
+
+.nf-rating-caption {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #a99ec4;
+}
+
+.nf-video-section {
+    text-align: left;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nf-video-bar {
+    background: #231442;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    color: #d6cfe8;
+}
+
+.nf-video-card {
+    background: #0d0a1a;
+    padding: 36px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.nf-youtube-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 24px;
+    border-radius: 30px;
+    background: #ff2a6d;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nf-youtube-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 42, 109, 0.45);
+}
+
+.nf-play-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.25);
+    font-size: 12px;
+}
+.nf-wildcard-badge {
+    background: #4361ee;
+}
